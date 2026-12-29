@@ -12,722 +12,213 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-:root{
-  --bg:#FBFAF8; --fg:#1D1D1F; --muted:#6E6E73; --line:#E6E3DE; --card:#FFFFFF;
-  --red:#C81E2B; --red-soft:#FBE9EA; --red-deep:#7A0E16;
-  --plus:#1F7A44; --plus-soft:#E7F4EC; --minus:#B42318; --minus-soft:#FDECEA;
-  --warn:#8A5A00; --warn-soft:#FFF4DB;
-  --night:#120A0B; --night-2:#1E1012;
-  --r:20px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--red)} a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-section{padding:88px 0}
-h1,h2,h3{letter-spacing:-.02em;line-height:1.15;margin:0}
-h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
-h3{font-size:20px;font-weight:700}
-.lead{font-size:19px;color:var(--muted);max-width:720px;margin:0 0 40px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+:root{--bg:#FBFAF8;--fg:#1D1D1F;--muted:#6E6E73;--line:#E6E3DE;--card:#fff;--red:#C81E2B;--red-soft:#FBE9EA;--ok:#1F7A44;--no:#B42318;--night:#120A0B;--r:20px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--red)}a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:800;margin-bottom:20px}
+h3{font-size:18px;font-weight:700}
+.muted{color:var(--muted)}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;align-items:center;height:56px;overflow-x:auto;scrollbar-width:none}
-nav .brand{font-weight:700;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:8px}
-nav .dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
-nav a.l{color:var(--fg);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:background .2s}
-nav a.l:hover{background:var(--red-soft)}
-
-/* hero */
-.hero{background:radial-gradient(120% 90% at 50% 0%,#5A0D14 0%,var(--night-2) 45%,var(--night) 100%);color:#F5F5F7;padding:96px 0 104px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:70%;background:radial-gradient(closest-side,rgba(255,40,50,.28),transparent);pointer-events:none}
-.hero .eyebrow{color:#FF8A92}
-.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;max-width:900px}
+.hero{background:radial-gradient(120% 90% at 50% 0%,#5A0D14 0%,#1E1012 45%,var(--night) 100%);color:#F5F5F7;padding:80px 0 104px;text-align:center}
+.hero h1{font-size:clamp(38px,7vw,68px);font-weight:800}
 .hero h1 span{color:#FF4D57;text-shadow:0 0 40px rgba(255,60,70,.45)}
-.hero p{font-size:20px;color:#D2C7C8;max-width:680px;margin:20px 0 32px}
-.pills{display:flex;flex-wrap:wrap;gap:10px}
-.pill{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);padding:8px 14px;border-radius:999px;font-size:14px;color:#EDE6E6}
-.pill b{color:#fff}
+.hero p{font-size:19px;color:#D2C7C8;max-width:620px;margin:16px auto 0}
 
-/* flow diagram */
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin-top:8px}
-.node{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 16px;text-align:center;box-shadow:var(--shadow);position:relative}
-.node small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.4}
-.node .ic{width:40px;height:40px;margin:0 auto 10px;border-radius:12px;background:var(--red-soft);display:grid;place-items:center;color:var(--red)}
-.arrow{display:grid;place-items:center;color:var(--red)}
-.flow{grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr}
-.flow.f3{grid-template-columns:1fr 40px 1fr 40px 1fr}
-@media(max-width:860px){.flow,.flow.f3{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:36px}}
+.decide{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:-56px;position:relative}
+@media(max-width:720px){.decide{grid-template-columns:1fr}}
+.dc{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 10px 40px rgba(0,0,0,.12);border:1px solid var(--line)}
+.dc.main{border:2px solid var(--red)}
+.dc .v{display:inline-block;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;background:var(--red-soft);color:#7A0E16;margin-bottom:10px}
+.dc h3{font-size:21px;margin-bottom:6px}
+.dc .price{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px}
+.dc .price small{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:2px}
+.dc p{margin:6px 0 0}
 
-/* summary pros/cons */
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:760px){.pc{grid-template-columns:1fr}}
-.box{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.box.plus{border-top:4px solid var(--plus)} .box.minus{border-top:4px solid var(--minus)}
-.box h3{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-ul.pl,ul.mn{list-style:none;padding:0;margin:0}
-ul.pl li,ul.mn li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:7px 0;align-items:start}
-.sg{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1;margin-top:2px}
-ul.pl .sg{background:var(--plus-soft);color:var(--plus)} ul.mn .sg{background:var(--minus-soft);color:var(--minus)}
+.flow{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:stretch}
+@media(max-width:720px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:32px}}
+.node{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center;box-shadow:var(--shadow)}
+.node b{display:block}.node small{color:var(--muted);font-size:14px}
+.arrow{display:grid;place-items:center;color:var(--red);font-size:22px;font-weight:700}
+.note{margin-top:14px;display:flex;gap:12px;align-items:center;color:var(--muted);font-size:15px}
+.note img{width:64px;height:40px;object-fit:contain;flex:none}
 
-/* product cards */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 18px 40px rgba(0,0,0,.09)}
-.ph{background:#fff;aspect-ratio:16/9;position:relative;display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px}
-.ph.cover img{object-fit:cover;padding:0}
-.cb{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--red-soft);color:var(--red-deep);width:max-content}
-.tag.alt{background:#EEF0F3;color:#3A3F47}.tag.no{background:var(--minus-soft);color:var(--minus)}.tag.ok{background:var(--plus-soft);color:var(--plus)}
-.role{color:var(--muted);margin:0}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:520px){.cols{grid-template-columns:1fr}}
-.cols h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-.cols .p h4{color:var(--plus)} .cols .m h4{color:var(--minus)}
-.cols li{font-size:15px;padding:5px 0}
-.src{font-size:13px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
-.src a{color:var(--muted)}
-.nophoto{padding:20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+.buy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.buy{grid-template-columns:1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.item:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.09)}
+.item .ph{aspect-ratio:4/3;position:relative;background:#fff;border-bottom:1px solid var(--line)}
+.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:16px}
+.item .b{padding:18px}
+.item .pr{font-weight:800;font-size:20px;margin:6px 0 4px}
+.item p{margin:0;color:var(--muted);font-size:15px}
 
-.subh{font-size:24px;font-weight:800;margin:56px 0 20px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
-.subh .n{width:32px;height:32px;border-radius:10px;background:var(--fg);color:#fff;display:grid;place-items:center;font-size:15px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);font-size:15px;min-width:640px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#F6F4F1}
+tr:last-child td{border-bottom:0}
+tr.best td{background:#FFF7F7}
+.pn{display:flex;gap:10px;align-items:center;font-weight:600}
+.pn img{width:44px;height:44px;object-fit:contain;flex:none;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.y{color:var(--ok);font-weight:700}.n{color:var(--no);font-weight:700}
 
-/* switch schema */
-.schema{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:760px){.schema{grid-template-columns:1fr}}
-.sch{border-radius:var(--r);padding:24px;border:1px solid var(--line);background:var(--card)}
-.sch pre{margin:12px 0 0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;color:#333}
-.sch.bad{border-left:4px solid var(--minus)} .sch.good{border-left:4px solid var(--plus)}
+.warn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.warn{grid-template-columns:1fr}}
+.w{background:#FFF4DB;border:1px solid #F2DFAE;border-radius:18px;padding:18px}
+.w b{display:block;color:#8A5A00;margin-bottom:4px}
 
-/* rejected */
-.rej{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:860px){.rej{grid-template-columns:1fr}}
-.rj{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.rj h4{margin:0 0 6px;font-size:17px}
-.rj p{margin:0;color:var(--muted);font-size:15px}
+.ask{background:var(--night);color:#F5F5F7;text-align:center}
+.ask p{font-size:22px;font-weight:700;max-width:640px;margin:0 auto}
+.ask small{display:block;color:#BFB4B5;font-size:15px;font-weight:400;margin-top:10px}
 
-/* warnings */
-.warn{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media(max-width:760px){.warn{grid-template-columns:1fr}}
-.w{background:var(--warn-soft);border:1px solid #F2DFAE;border-radius:var(--r);padding:20px 22px}
-.w h4{margin:0 0 6px;color:var(--warn);font-size:17px}
-.w p{margin:0;font-size:15px}
+details{margin-top:24px;font-size:14px;color:var(--muted)}
+summary{cursor:pointer;font-weight:600;color:var(--fg)}
+details ul{columns:2;column-gap:28px;padding-left:18px}@media(max-width:720px){details ul{columns:1}}
+details li{break-inside:avoid;padding:2px 0}details a{color:var(--muted)}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 
-/* next */
-.night{background:var(--night);color:#F5F5F7}
-.night .lead{color:#BFB4B5}
-.q{counter-reset:q;display:grid;gap:12px;padding:0;margin:0;list-style:none}
-.q li{counter-increment:q;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
-.q li::before{content:counter(q);width:32px;height:32px;border-radius:50%;background:#FF4D57;color:#fff;display:grid;place-items:center;font-weight:700}
-.sources{font-size:14px;color:var(--muted);columns:2;column-gap:32px}
-@media(max-width:760px){.sources{columns:1}}
-.sources li{break-inside:avoid;padding:3px 0}
-footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-
-
-.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);font-size:15px}
-.tbl th,.tbl td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#F6F4F1}
-.tbl tr:last-child td{border-bottom:0}
-.tblw{overflow-x:auto;margin-top:20px}
-.verdict{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-@media(max-width:760px){.verdict{grid-template-columns:1fr}}
-.vd{border-radius:var(--r);padding:20px 22px}
-.vd.y{background:var(--plus-soft);border:1px solid #C9E6D3}.vd.n{background:var(--minus-soft);border:1px solid #F4C9C4}
-.vd h4{margin:0 0 6px;font-size:17px}.vd.y h4{color:var(--plus)}.vd.n h4{color:var(--minus)}
-.vd ul{margin:0;padding-left:18px}.vd li{padding:3px 0;font-size:15px}
-/* motion: скрываем только если JS работает */
-.js .rv{opacity:0;transform:translateY(24px)}
-@media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none}.card,.card:hover{transition:none;transform:none}html{scroll-behavior:auto}}
+.js .rv{opacity:0;transform:translateY(20px)}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.item,.item:hover{transition:none;transform:none}html{scroll-behavior:auto}}
 </style>
-<script>document.documentElement.classList.add('js');setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>{if(getComputedStyle(e).opacity==='0'){e.style.opacity=1;e.style.transform='none'}}),3500);</script>
+<script>document.documentElement.classList.add('js');setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'}),3500);</script>
 </head>
 <body>
 
-<nav aria-label="Разделы">
-  <div class="wrap">
-    <div class="brand"><span class="dot" aria-hidden="true"></span>Красный свет 20:00</div>
-    <a class="l" href="#how">Схема</a>
-    <a class="l" href="#summary">Плюсы и минусы</a>
-    <a class="l" href="#parts">Компоненты</a>
-    <a class="l" href="#switches">Выключатели</a>
-    <a class="l" href="#alts">Альтернативы</a>
-    <a class="l" href="#xiaomi">Вариант Xiaomi</a>
-    <a class="l" href="#budget">Бюджетно</a>
-    <a class="l" href="#next">Что дальше</a>
-  </div>
-</nav>
-
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow rv">План умного дома · шаг 1–2 · обновлено 29.12.2026: без Apple TV</div>
-    <h1 class="rv">Каждый вечер в 20:00 —<br><span>красный свет</span> по всей квартире</h1>
-    <p class="rv">Автоматически, по комнатам, с управлением из iPhone. И чтобы привычные настенные выключатели продолжали работать параллельно автоматике.</p>
-    <div class="pills rv">
-      <span class="pill">Лампы и расписание: <b>Philips Hue (Zigbee)</b></span>
-      <span class="pill">Приложения: <b>Hue + «Дом» от Apple</b></span>
-      <span class="pill">Apple TV: <b>не нужна (можно позже)</b></span>
-      <span class="pill">Страна: <b>Бразилия</b></span>
-      <span class="pill">Телефоны: <b>у всех iPhone</b></span>
-    </div>
+    <h1 class="rv">Каждый вечер в 20:00 —<br><span>красный свет</span></h1>
+    <p class="rv">Сам включается по всей квартире, управление с iPhone, обычные выключатели продолжают работать.</p>
   </div>
 </header>
 
 <main>
-<section id="how">
+<div class="wrap">
+  <div class="decide">
+    <div class="dc main rv">
+      <span class="v">Если в сети 127 В · рекомендуем</span>
+      <h3>Hue Bridge + лампы Hue Essential</h3>
+      <div class="price">≈ R$ 2.240–2.904 <small>мост + 18 ламп</small></div>
+      <p class="muted">Дешевле обычных Hue в 2–3 раза. Лампы — американская версия (120 В) с Amazon Бразилии.</p>
+    </div>
+    <div class="dc rv">
+      <span class="v" style="background:#EEF0F3;color:#3A3F47">Если в сети 220 В</span>
+      <h3>Hue Bridge + обычные лампы Hue</h3>
+      <div class="price">≈ R$ 5.431–7.980 <small>мост + 15 ламп</small></div>
+      <p class="muted">Бразильская версия на 220 В. Дороже, но работает так же.</p>
+    </div>
+  </div>
+</div>
+
+<section>
   <div class="wrap">
-    <div class="eyebrow">Как это будет работать</div>
-    <h2 class="rv">Три звена — без Apple TV</h2>
-    <p class="lead rv">Мозг системы — мост Hue Bridge: он сам в 20:00 включает красный, держит связь с лампами и модулями за выключателями по Zigbee. Вы управляете из приложения Hue (в том числе вне дома) и из приложения «Дом» от Apple, когда вы дома.</p>
-    <div class="flow f3 stg">
-      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><b>iPhone</b><small>Приложение Hue (дома и вне дома) + «Дом» и Siri дома</small></div>
-      <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/></svg></div><b>Hue Bridge</b><small>Хранит и сам запускает расписание «каждый день 20:00 → красный»</small></div>
-      <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div><b>Лампы + модули</b><small>Цветные лампы Hue и модули за обычными выключателями</small></div>
+    <h2 class="rv">Как это работает</h2>
+    <div class="flow">
+      <div class="node rv"><b>iPhone</b><small>приложения Hue и «Дом»</small></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node rv"><b>Hue Bridge</b><small>сам включает красный в 20:00</small></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node rv"><b>Лампы + модули</b><small>модуль за выключателем — клавиша работает как раньше</small></div>
     </div>
-    <div class="pc" style="margin-top:24px">
-      <div class="w rv"><h4>Почему можно без Apple TV</h4><p>Apple TV (центр дома) нужна только для автоматизаций и удалённого доступа <i>в приложении «Дом»</i>. Расписание же можно завести в приложении Hue: по отзывам пользователей, оно хранится в самом мосте и срабатывает без телефона и даже без интернета. Официального подтверждения Philips мы не нашли — <b>после монтажа проверим: отключим интернет и дождёмся 20:00</b>.</p></div>
-      <div class="w rv" style="background:#F2F4F7;border-color:#DDE1E7"><h4 style="color:#3A3F47">Apple TV — по желанию, позже</h4><p>Если захочется управлять из «Дома» вне квартиры, строить общие автоматизации с техникой других брендов или нужен Thread — докупаем Apple TV 4K (Wi-Fi + Ethernet). Ничего переделывать не придётся: она подхватит уже настроенные лампы.</p></div>
-    </div>
+    <div class="note rv"><img src="img/appletv.png" alt="Apple TV 4K" loading="lazy"><span>Apple TV <b>не нужна</b>. Можно докупить позже — для управления из «Дома» вне квартиры.</span></div>
   </div>
 </section>
 
-<section id="summary" style="padding-top:0">
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="eyebrow">Итог по выбранной схеме</div>
-    <h2 class="rv">Плюсы и минусы схемы «Hue без Apple TV»</h2>
-    <p class="lead rv">Почему именно так — и чем за это придётся заплатить.</p>
-    <div class="pc">
-      <div class="box plus rv">
-        <h3><span class="sg" style="background:var(--plus-soft);color:var(--plus)">+</span>Плюсы</h3>
-        <ul class="pl">
-          <li><span class="sg">+</span><span><b>Экономия на Apple TV</b> — на старте продаж в 2022 г. она стоила R$ 1.699.</span></li>
-          <li><span class="sg">+</span><span>Красный в 20:00 включает сам мост Hue у вас дома — телефон для этого не нужен.</span></li>
-          <li><span class="sg">+</span><span>Дома — приложение «Дом», Siri и виджеты на iPhone; вне дома — приложение Hue через интернет.</span></li>
-          <li><span class="sg">+</span><span>Zigbee-лампы образуют сеть-«паутину» и не нагружают Wi-Fi-роутер, даже если ламп 20–30.</span></li>
-          <li><span class="sg">+</span><span>Всё железо для света — от одного производителя (Hue), официально продаётся в Бразилии, лампы выпускались в версиях 127 В и 220 В.</span></li>
-          <li><span class="sg">+</span><span>У Hue есть готовый модуль, чтобы обычные выключатели работали параллельно автоматике.</span></li>
-          <li><span class="sg">+</span><span>Apple TV можно добавить позже, ничего не переделывая.</span></li>
-        </ul>
+    <h2 class="rv">Что купить</h2>
+    <div class="buy">
+      <div class="item rv">
+        <div class="ph"><img src="img/huebridge.jpg" alt="Philips Hue Bridge" loading="lazy"></div>
+        <div class="b"><h3>Hue Bridge</h3><div class="pr">R$ 496–690</div><p>1 шт. Мозг системы, хранит расписание.</p></div>
       </div>
-      <div class="box minus rv">
-        <h3><span class="sg" style="background:var(--minus-soft);color:var(--minus)">−</span>Минусы</h3>
-        <ul class="mn">
-          <li><span class="sg">−</span><span><b>Дорого.</b> Цветная лампа Hue в Бразилии — ~R$ 329–486; на 15 точек — R$ 4.935–7.290. Бюджетные замены — в разделе <a href="#budget">«Бюджетно»</a>.</span></li>
-          <li><span class="sg">−</span><span>Расписание настраивается в приложении Hue, а не в «Доме»: два приложения для света.</span></li>
-          <li><span class="sg">−</span><span>Вне дома «Дом» не работает — только приложение Hue. Нет общих автоматизаций HomeKit с устройствами других брендов и нет Thread.</span></li>
-          <li><span class="sg">−</span><span>Работа расписания без интернета подтверждена только отзывами пользователей — проверим на месте.</span></li>
-          <li><span class="sg">−</span><span>Модули за выключателями ставит электрик — нужно перекоммутировать провода.</span></li>
-          <li><span class="sg">−</span><span>Обычный Hue Bridge держит до 50 ламп и аксессуаров; при большом числе точек нужен Bridge Pro (150+).</span></li>
-          <li><span class="sg">−</span><span>Пылесос и прочая техника Xiaomi остаются в Mi Home — ещё одно приложение.</span></li>
-          <li><span class="sg">−</span><span>Красный на цветных лампах обычно заметно тусклее белого — для вечера это нормально, но ярко не будет.</span></li>
-        </ul>
+      <div class="item rv">
+        <div class="ph"><img src="img/hueessential.jpg" alt="Лампы Philips Hue Essential" loading="lazy"></div>
+        <div class="b"><h3>Лампы Hue Essential</h3><div class="pr">~R$ 98–139 / шт.</div><p>По одной на каждую точку. Только для сети 127 В.</p></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="parts" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">Выбранные компоненты</div>
-    <h2 class="rv">Из чего собираем</h2>
-    <p class="lead rv">Цены — ориентиры из найденных источников; часть данных устарела, перед покупкой проверяем актуальные.</p>
-    <div class="grid stg">
-
-
-      <article class="card rv">
-        <div class="ph"><img src="img/huebridge.jpg" alt="Мост Philips Hue Bridge" loading="lazy" width="900" height="900"></div>
-        <div class="cb">
-          <span class="tag">Zigbee-хаб</span>
-          <h3>Philips Hue Bridge (или Bridge Pro)</h3>
-          <p class="role">Держит связь с лампами и модулями, передаёт их в приложение «Дом».</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Надёжная, зрелая Zigbee-система</span></li><li><span class="sg">+</span><span>Отличная интеграция с HomeKit</span></li><li><span class="sg">+</span><span>Bridge Pro — более 150 устройств</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Обычный — до 50 ламп и аксессуаров</span></li><li><span class="sg">−</span><span>Ещё одна коробка у роутера (кабель Ethernet)</span></li><li><span class="sg">−</span><span>Цена в BR — R$ 496–690; Bridge Pro в Бразилии не продаётся</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://www.philips-hue.com/pt-br/p/hue-bridge/8718696511800" target="_blank" rel="noopener">Philips Hue BR</a>, <a href="https://www.showmetech.com.br/lampadas-inteligentes-philips-hue-brasil/" target="_blank" rel="noopener">Showmetech</a></div>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="ph"><img src="img/huebulb.jpg" alt="Цветная лампа Philips Hue White and Color Ambiance E27" loading="lazy" width="900" height="900"></div>
-        <div class="cb">
-          <span class="tag">Лампы</span>
-          <h3>Hue White and Color Ambiance, E27</h3>
-          <p class="role">Цветная лампа: днём — белый, в 20:00 — красный. Для других цоколей (GU10 и т.п.) у Hue есть свои модели.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Версии 127 В и 220 В для Бразилии</span></li><li><span class="sg">+</span><span>Широкая палитра, хороший красный</span></li><li><span class="sg">+</span><span>Работает и по Bluetooth без моста</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Сейчас ~R$ 329–486 за штуку (магазины BR, декабрь 2026)</span></li><li><span class="sg">−</span><span>Часть моделей на сайте BR помечена «нет в наличии»</span></li><li><span class="sg">−</span><span>Важно не ошибиться с напряжением</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://tecnoblog.net/noticias/philips-hue-lampadas-conectadas-preco-brasil/" target="_blank" rel="noopener">Tecnoblog</a>, <a href="https://www.philips-hue.com/pt-br/p/hue-white-and-color-ambiance-a60---e27-smart-bulb---1100/8719514291171" target="_blank" rel="noopener">Philips Hue BR</a></div>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="ph"><img src="img/huewsm.jpg" alt="Модуль Philips Hue Wall Switch Module" loading="lazy" width="900" height="900"></div>
-        <div class="cb">
-          <span class="tag">За каждым выключателем</span>
-          <h3>Hue Wall Switch Module</h3>
-          <p class="role">Ставится в коробку за обычным выключателем: щелчок клавиши превращается в команду лампе. Подробнее — в следующем разделе.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Старые выключатели остаются на стене</span></li><li><span class="sg">+</span><span>Батарейная версия — без нейтрали</span></li><li><span class="sg">+</span><span>Клавишей — до 3 сцен по кругу</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Нужен Hue Bridge</span></li><li><span class="sg">−</span><span>Монтаж — электрик</span></li><li><span class="sg">−</span><span>В BR почти не продаётся: за рубежом ~€40 / $56 за штуку; проходные и диммеры — под вопросом</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://www.philips-hue.com/pt-br/support/product/wall-switch-module/100015" target="_blank" rel="noopener">Hue BR — поддержка</a>, <a href="https://www.philips-hue.com/pt-br/support/article/hue-in-wall-solutions/0000016" target="_blank" rel="noopener">Hue — встраиваемые решения</a></div>
-        </div>
-      </article>
-
-
-      <article class="card rv">
-        <div class="ph"><img src="img/appletv.png" alt="Apple TV 4K с пультом Siri Remote" loading="lazy" width="1200" height="630"></div>
-        <div class="cb">
-          <span class="tag alt">По желанию — можно купить позже</span>
-          <h3>Apple TV 4K — Wi-Fi + Ethernet, 128 ГБ</h3>
-          <p class="role">Сейчас не нужна: расписание запускает мост Hue. Пригодится, если захочется автоматизаций и удалённого доступа в «Доме». Брать именно эту версию — с Thread.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Официально продаётся в Бразилии</span></li><li><span class="sg">+</span><span>Thread и Ethernet</span></li><li><span class="sg">+</span><span>Заодно — обычная ТВ-приставка</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>На старте в 2022 г. — R$ 1.699 (текущую цену не нашли)</span></li><li><span class="sg">−</span><span>Должна быть всегда включена</span></li><li><span class="sg">−</span><span>Версия только Wi-Fi (64 ГБ) — без Thread</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://tecnoblog.net/noticias/nova-apple-tv-4k-chega-com-precos-ate-40-mais-baratos-e-modelo-com-128-gb/" target="_blank" rel="noopener">Tecnoblog</a>, <a href="https://support.apple.com/en-ke/102557" target="_blank" rel="noopener">Apple Support — центр дома</a></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="switches" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">Требование: выключатели работают параллельно</div>
-    <h2 class="rv">Как подружить обычный выключатель с автоматикой</h2>
-    <p class="lead rv">Обычный выключатель рвёт питание: щёлкнули — умная лампа обесточена и в 20:00 уже не включится. Поэтому лампу подключаем на постоянное питание, а выключатель превращаем в «кнопку», которая отправляет команду.</p>
-    <div class="schema">
-      <div class="sch bad rv"><b>Сейчас</b><pre>сеть ──[выключатель]── лампа
-щелчок = обесточить
-→ сценарий 20:00 не сработает</pre></div>
-      <div class="sch good rv"><b>Будет</b><pre>сеть ──────────────── лампа (питание всегда)
-                        ▲ Zigbee
-[выключатель]──[модуль]─┘
-щелчок = команда «вкл/выкл/сцена»</pre></div>
-    </div>
-    <div class="pc" style="margin-top:20px">
-      <div class="box plus rv"><h3>Что получаем</h3><ul class="pl">
-        <li><span class="sg">+</span><span>Клавиша на стене работает как раньше — привычки не меняются.</span></li>
-        <li><span class="sg">+</span><span>В 20:00 сценарий включит красный, даже если днём свет погасили клавишей.</span></li>
-        <li><span class="sg">+</span><span>Параллельно — приложение «Дом», Siri, автоматизации.</span></li>
-      </ul></div>
-      <div class="box minus rv"><h3>О чём помнить</h3><ul class="mn">
-        <li><span class="sg">−</span><span>Монтаж в коробке выключателя — только электрик (127/220 В).</span></li>
-        <li><span class="sg">−</span><span>Все лампы на такой линии должны быть умными: обычная будет гореть постоянно.</span></li>
-        <li><span class="sg">−</span><span>Проходные выключатели (из двух мест) требуют отдельной проверки схемы.</span></li>
-      </ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="alts" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">Альтернативы</div>
-    <h2 class="rv">Что можно сделать иначе</h2>
-    <p class="lead rv">По каждому звену — запасные варианты с их плюсами и минусами.</p>
-
-    <div class="subh rv"><span class="n">1</span>Если понадобится центр дома — вместо Apple TV</div>
-    <div class="grid stg">
-      <article class="card rv">
-        <div class="ph"><img src="img/homepod.png" alt="Колонка Apple HomePod mini" loading="lazy" width="800" height="420"></div>
-        <div class="cb">
-          <span class="tag no">Не рекомендуем для Бразилии</span>
-          <h3>Apple HomePod mini</h3>
-          <p class="role">Тоже может быть центром дома HomeKit.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Компактный, есть Thread</span></li><li><span class="sg">+</span><span>Голосовое управление в комнате</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Официально в Бразилии не продаётся</span></li><li><span class="sg">−</span><span>Siri на HomePod не поддерживала португальский (обзор 2022 г.)</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://canaltech.com.br/gadgets/homepod-mini-chega-a-mais-tres-paises-mas-brasil-segue-de-fora-187351/" target="_blank" rel="noopener">Canaltech</a>, <a href="https://macmagazine.com.br/post/2022/03/20/review-homepod-mini-vale-a-pena-para-brasileiros/" target="_blank" rel="noopener">MacMagazine</a></div>
-        </div>
-      </article>
-      <article class="card rv">
-        <div class="ph"><img src="img/hagreen.png" alt="Home Assistant Green — мини-компьютер для умного дома" loading="lazy" width="1200" height="630"></div>
-        <div class="cb">
-          <span class="tag alt">Для энтузиастов</span>
-          <h3>Home Assistant Green (+ Zigbee-стик)</h3>
-          <p class="role">Свой сервер умного дома, который может отдавать устройства в приложение «Дом».</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Максимальная гибкость, всё локально</span></li><li><span class="sg">+</span><span>Любые бренды ламп в одной системе</span></li><li><span class="sg">+</span><span>Сложные правила: плавный переход в красный</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Нужно время на настройку и поддержку</span></li><li><span class="sg">−</span><span>Zigbee-модуль покупается отдельно</span></li><li><span class="sg">−</span><span>Не «купил и работает»</span></li></ul></div>
-          </div>
-          <div class="src">Источник: <a href="https://www.home-assistant.io/green/" target="_blank" rel="noopener">home-assistant.io</a></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="subh rv"><span class="n">2</span>Вместо Philips Hue как системы ламп</div>
-    <div class="grid stg">
-      <article class="card rv">
-        <div class="ph cover"><img src="img/aqaram3.jpg" alt="Хаб Aqara Hub M3" loading="lazy" width="815" height="1024" style="object-position:center 8%"></div>
-        <div class="cb">
-          <span class="tag alt">Дешевле</span>
-          <h3>Aqara Hub M3 + лампы Aqara</h3>
-          <p class="role">Zigbee/Thread/Matter-хаб, совместим с HomeKit.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Дешевле Hue</span></li><li><span class="sg">+</span><span>Matter, Zigbee 3.0, локальное управление, ИК</span></li><li><span class="sg">+</span><span>Широкий выбор датчиков и кнопок</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Хаб на Mercado Livre — ~R$ 606–1.651</span></li><li><span class="sg">−</span><span>Лампы Aqara в BR официально не нашли — импорт</span></li><li><span class="sg">−</span><span>По словам продавца, M3 работает только с Zigbee-устройствами Aqara</span></li><li><span class="sg">−</span><span>Нет надёжного решения для выключателей (см. ниже)</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://lista.mercadolivre.com.br/aqara-hub-m3" target="_blank" rel="noopener">Mercado Livre</a>, <a href="https://www.kabum.com.br/produto/894062/hub-controlador-m3-aqara-matter-automacao-casa-preto" target="_blank" rel="noopener">KaBuM</a></div>
-        </div>
-      </article>
-      <article class="card rv">
-        <div class="ph"><div class="nophoto"><b>Фото нет:</b> конкретная модель лампы ещё не выбрана — подберём на шаге 3, если пойдём этим путём.</div></div>
-        <div class="cb">
-          <span class="tag alt">Без отдельного хаба</span>
-          <h3>Лампы Matter-over-Thread напрямую</h3>
-          <p class="role">Лампы подключаются к Apple TV через Thread, без Hue Bridge.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>На одну коробку меньше</span></li><li><span class="sg">+</span><span>Открытый стандарт, разные бренды</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Наличие в Бразилии не проверено</span></li><li><span class="sg">−</span><span>Нет готового модуля для обычных выключателей в той же экосистеме</span></li></ul></div>
-          </div>
-          <div class="src">Источник: <a href="https://support.apple.com/en-ke/102557" target="_blank" rel="noopener">Apple Support — центр дома и Matter</a></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="subh rv"><span class="n">3</span>Вместо Hue Wall Switch Module для выключателей</div>
-    <div class="grid stg">
-      <article class="card rv">
-        <div class="ph cover"><img src="img/aqarat1.jpg" alt="Модуль Aqara Single Switch Module T1 рядом с выключателем и розеткой" loading="lazy" width="768" height="244"></div>
-        <div class="cb">
-          <span class="tag no">Не советуем для этой схемы</span>
-          <h3>Aqara Single Switch Module T1</h3>
-          <p class="role">Реле в коробку выключателя.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Помещается почти в любую коробку</span></li><li><span class="sg">+</span><span>Есть версии с нейтралью и без</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Режим «не обесточивать лампу» официально не описан</span></li><li><span class="sg">−</span><span>По форумам: версия без нейтрали ненадёжна с маломощными умными лампами</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://aqara.cn/en/product/single-switch-module-t1-no-neutral/" target="_blank" rel="noopener">Aqara</a>, <a href="https://community.home-assistant.io/t/aqara-h1-switch-looses-power/450290" target="_blank" rel="noopener">форум Home Assistant</a></div>
-        </div>
-      </article>
-      <article class="card rv">
-        <div class="ph"><img src="img/shelly.png" alt="Реле Shelly 1PM Gen4" loading="lazy" width="900" height="900"></div>
-        <div class="cb">
-          <span class="tag no">Пока ненадёжно</span>
-          <h3>Shelly Gen4 (на фото — 1PM Gen4)</h3>
-          <p class="role">Реле с режимом «отвязанной» клавиши (detached).</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Режим detached есть</span></li><li><span class="sg">+</span><span>Поддерживает Matter и Zigbee</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>По форумам: через Matter режим detached скрыт</span></li><li><span class="sg">−</span><span>Переключение в Zigbee нестабильно, отключает другие функции</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://community.home-assistant.io/t/shelly-gen4-zigbee-mode/888242" target="_blank" rel="noopener">форум HA</a>, <a href="https://community.home-assistant.io/t/shelly-gen4-with-zigbee/866428?page=2" target="_blank" rel="noopener">форум HA (2)</a></div>
-        </div>
-      </article>
-      <article class="card rv">
-        <div class="ph"><img src="img/huedimmer.jpg" alt="Беспроводной выключатель Philips Hue Dimmer Switch" loading="lazy" width="900" height="900"></div>
-        <div class="cb">
-          <span class="tag alt">Без электрика</span>
-          <h3>Hue Dimmer Switch + накладка на старый выключатель</h3>
-          <p class="role">Старый выключатель фиксируем во «включено», рядом — беспроводной пульт-выключатель.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Без вскрытия стен и проводки</span></li><li><span class="sg">+</span><span>Можно повесить где угодно</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Старая клавиша перестаёт работать — это не «параллельно»</span></li><li><span class="sg">−</span><span>Лишняя панель на стене</span></li></ul></div>
-          </div>
-          <div class="src">Источник: <a href="https://www.philips-hue.com/pt-br/p/hue-dimmer-switch-modelo-mais-recente/8719514274679" target="_blank" rel="noopener">Philips Hue BR</a></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="subh rv"><span class="n">4</span>Платформы, которые отбросили</div>
-    <div class="rej stg">
-      <div class="rj rv"><h4>Яндекс Алиса</h4><p>Не работает в Бразилии — вариант отпал сразу.</p></div>
-      <div class="rj rv"><h4>Mi Home как основа света</h4><p>Разобран отдельно — см. раздел <a href="#xiaomi">«Вариант Xiaomi»</a>.</p></div>
-      <div class="rj rv"><h4>iPad как центр дома</h4><p>В новой архитектуре приложения «Дом» iPad центром дома быть не может.</p></div>
-      <div class="rj rv"><h4>Автоматизация «Команд» на iPhone</h4><p>Срабатывает, только если телефон дома и заряжен — для ежедневного расписания ненадёжно.</p></div>
-      <div class="rj rv"><h4>Wi-Fi лампы</h4><p>Десятки ламп перегружают обычный роутер, сценарии идут через облако. Подходят только для 2–3 штук.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="xiaomi" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">Отдельный вариант</div>
-    <h2 class="rv">Всё на технике Xiaomi</h2>
-    <p class="lead rv">Свет — в том же приложении Mi Home (Xiaomi Home), что и пылесос. Расписание «каждый день 20:00 → красный» настраивается как сценарий в Mi Home.</p>
-
-    <div class="flow f3 stg">
-      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><b>iPhone</b><small>Приложение Mi Home: комнаты, сценарии, расписание</small></div>
-      <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div><b>Wi-Fi роутер + облако Xiaomi</b><small>Лампы подключаются напрямую к Wi-Fi. Хаб нужен только для кнопок</small></div>
-      <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div><b>Лампы + кнопки</b><small>Цветные Wi-Fi лампы Xiaomi и беспроводные кнопки Zigbee</small></div>
-    </div>
-
-    <div class="pc" style="margin-top:24px">
-      <div class="box plus rv">
-        <h3><span class="sg" style="background:var(--plus-soft);color:var(--plus)">+</span>Плюсы</h3>
-        <ul class="pl">
-          <li><span class="sg">+</span><span><b>Намного дешевле:</b> лампа ~R$ 120–201 против ~R$ 329–486 у Hue (см. расчёт ниже).</span></li>
-          <li><span class="sg">+</span><span>Одно приложение для света, пылесоса и другой техники Xiaomi.</span></li>
-          <li><span class="sg">+</span><span>Лампа и кнопка официально продаются в Бразилии (mi.com/br, KaBuM, Pichau).</span></li>
-          <li><span class="sg">+</span><span>Лампам не нужен хаб — подключаются к Wi-Fi напрямую. Есть Alexa и Google Assistente.</span></li>
-          <li><span class="sg">+</span><span>Без электрика: лампы вкручиваются, кнопки клеятся.</span></li>
-        </ul>
+      <div class="item rv">
+        <div class="ph"><img src="img/huewsm.jpg" alt="Hue Wall Switch Module" loading="lazy"></div>
+        <div class="b"><h3>Модуль за выключатель</h3><div class="pr">~€40 / $56 за рубежом</div><p>По одному на выключатель. Ставит электрик. В Бразилии почти не продаётся.</p></div>
       </div>
-      <div class="box minus rv">
-        <h3><span class="sg" style="background:var(--minus-soft);color:var(--minus)">−</span>Минусы</h3>
-        <ul class="mn">
-          <li><span class="sg">−</span><span><b>Лампа рассчитана на 220–240 В</b> (официальная страница mi.com/br). Для квартиры с сетью 127 В не подходит.</span></li>
-          <li><span class="sg">−</span><span><b>Обычные выключатели параллельно работать не будут.</b> Модуля за выключатель у Xiaomi в Бразилии мы не нашли: старую клавишу фиксируем во «вкл», рядом — кнопка.</span></li>
-          <li><span class="sg">−</span><span>Wi-Fi лампы: при 15–30 штуках обычный роутер может не справляться.</span></li>
-          <li><span class="sg">−</span><span>Wi-Fi лампы не подключаются к хабу, поэтому расписание, вероятно, зависит от облака Xiaomi и интернета — нужно проверить.</span></li>
-          <li><span class="sg">−</span><span>Нет нативной работы с приложением «Дом» и Siri: в описании лампы на mi.com/br указаны только Alexa и Google.</span></li>
-          <li><span class="sg">−</span><span>Mi Home перегружен, бывают сложности с регионом серверов.</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="subh rv"><span class="n">X</span>Компоненты варианта Xiaomi</div>
-    <div class="grid stg">
-      <article class="card rv">
-        <div class="ph"><img src="img/xiaomibulb.png" alt="Лампа Xiaomi Mi LED Smart Bulb Essential (White and Color)" loading="lazy" width="800" height="800"></div>
-        <div class="cb">
-          <span class="tag">Лампы</span>
-          <h3>Mi LED Smart Bulb Essential (White and Color)</h3>
-          <p class="role">Цветная Wi-Fi лампа, E27, до 950 лм / 9 Вт, 16 млн цветов, 1700–6500 K.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>~R$ 120–201 в разных магазинах</span></li><li><span class="sg">+</span><span>Без хаба, сразу в Mi Home</span></li><li><span class="sg">+</span><span>Alexa и Google Assistente</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>220–240 В — не для сети 127 В</span></li><li><span class="sg">−</span><span>Wi-Fi 2,4 ГГц: нагрузка на роутер</span></li><li><span class="sg">−</span><span>HomeKit в описании нет</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://www.mi.com/br/product/mi-led-smart-bulb-essential-white-and-color/" target="_blank" rel="noopener">mi.com/br</a>, <a href="https://www.pontofrio.com.br/lampada-mi-led-smart-bulb-essential-xiaomi-prata/p/1576634387" target="_blank" rel="noopener">Ponto Frio</a>, <a href="https://www.pichau.com.br/lampada-xiaomi-mi-smart-led-bulb-essential-rgb-gpx4021gl" target="_blank" rel="noopener">Pichau</a></div>
-        </div>
-      </article>
-      <article class="card rv">
-        <div class="ph"><img src="img/xiaomihub.png" alt="Хаб Xiaomi Smart Home Hub 2" loading="lazy" width="800" height="800"></div>
-        <div class="cb">
-          <span class="tag">Хаб — только для кнопок</span>
-          <h3>Xiaomi Smart Home Hub 2</h3>
-          <p class="role">Нужен для Zigbee-кнопок и датчиков. Лампам Wi-Fi не нужен.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Zigbee 3.0, Bluetooth mesh, Ethernet</span></li><li><span class="sg">+</span><span>До 100 дочерних устройств</span></li><li><span class="sg">+</span><span>Локальные сценарии при сбое сети (для своих устройств)</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Наличие и цену в Бразилии не проверили</span></li><li><span class="sg">−</span><span>HomeKit в описании не упоминается</span></li><li><span class="sg">−</span><span>Сам Xiaomi пишет: часть сценариев локально может не работать</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://www.mi.com/global/product/xiaomi-smart-home-hub-2/" target="_blank" rel="noopener">mi.com</a>, <a href="https://www.mi.com/uk/support/faq/details/KA-599894/" target="_blank" rel="noopener">FAQ Xiaomi</a></div>
-        </div>
-      </article>
-      <article class="card rv">
-        <div class="ph cover"><img src="img/xiaomiswitch.jpg" alt="Беспроводная кнопка Xiaomi Mi Wireless Switch на прикроватной тумбе" loading="lazy" width="588" height="657" style="object-position:center top"></div>
-        <div class="cb">
-          <span class="tag">Вместо выключателей</span>
-          <h3>Mi Wireless Switch (XM387BRA)</h3>
-          <p class="role">Беспроводная Zigbee-кнопка: клеится рядом со старым выключателем или стоит на тумбе.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>~R$ 136 (Pichau), продаётся в Бразилии</span></li><li><span class="sg">+</span><span>Без электрика</span></li><li><span class="sg">+</span><span>Можно повесить где удобно</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Нужен Hub 2</span></li><li><span class="sg">−</span><span>Старая клавиша перестаёт управлять светом — это не «параллельно»</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://www.pichau.com.br/interruptor-sem-fio-xiaomi-mi-wireless-switch-branco-xm387bra" target="_blank" rel="noopener">Pichau</a>, <a href="https://kabum.com.br/produto/109747/interruptor-sem-fio-inteligente-xiaomi-mi-wireless-switch-branco-xm387bra" target="_blank" rel="noopener">KaBuM</a>, <a href="https://www.mi.com/global/product/mi-wireless-switch/" target="_blank" rel="noopener">mi.com</a></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="subh rv"><span class="n">≈</span>Сравнение с Hue на 15 лампах</div>
-    <div class="tblw rv">
-      <table class="tbl">
-        <thead><tr><th></th><th>Philips Hue (основной план)</th><th>Xiaomi</th></tr></thead>
-        <tbody>
-          <tr><td><b>15 ламп</b></td><td>15 × R$ 329–486 = <b>R$ 4.935–7.290</b><br><small>магазины BR, декабрь 2026</small></td><td>15 × R$ 120–201 = <b>R$ 1.800–3.015</b><br><small>цены магазинов без даты</small></td></tr>
-          <tr><td>Хаб</td><td>Hue Bridge — R$ 496–690</td><td>Hub 2 — нужен только для кнопок, цену в BR не нашли</td></tr>
-          <tr><td>Выключатели</td><td>Работают параллельно (Wall Switch Module)</td><td>Не работают параллельно — кнопки рядом</td></tr>
-          <tr><td>Сеть 127 В</td><td>Есть версии 127 В</td><td>Нет: лампа 220–240 В</td></tr>
-          <tr><td>Приложение «Дом» и Siri</td><td>Да</td><td>Нет (Alexa, Google)</td></tr>
-          <tr><td>Без интернета</td><td>Расписание в мосте (по отзывам — работает)</td><td>Вероятно, нет — Wi-Fi лампы через облако</td></tr>
-          <tr><td>Электрик</td><td>Нужен для модулей</td><td>Не нужен</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="verdict">
-      <div class="vd y rv"><h4>Xiaomi подходит, если</h4><ul><li>в квартире сеть 220 В;</li><li>готовы отказаться от старых выключателей в пользу кнопок;</li><li>главное — бюджет и одно приложение с пылесосом.</li></ul></div>
-      <div class="vd n rv"><h4>Xiaomi не подходит, если</h4><ul><li>сеть 127 В;</li><li>обязательно, чтобы старые выключатели работали параллельно;</li><li>нужны приложение «Дом» и Siri.</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="budget" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">Дешевле, чем Philips Hue</div>
-    <h2 class="rv">Бюджетные альтернативы — с ценами</h2>
-    <p class="lead rv">Цены — снимки бразильских магазинов и обзоров (декабрь 2026), меняются часто. Ключевое ограничение: модуль для обычных выключателей работает <b>только через Hue Bridge</b> — поэтому есть два пути.</p>
-
-    <div class="pc">
-      <div class="box plus rv"><h3>Путь A — оставить Hue Bridge и модули</h3><p class="role" style="margin-bottom:8px">Выключатели работают параллельно. Удешевляем только лампы.</p><ul class="pl"><li><span class="sg">+</span><span>Hue Essential — дешёвая линейка самой Hue</span></li><li><span class="sg">+</span><span>Сторонние Zigbee-лампы в мосте Hue</span></li><li><span class="sg">+</span><span>Смешивание: Hue в главных комнатах, дешевле — в остальных</span></li></ul></div>
-      <div class="box minus rv"><h3>Путь B — отказаться от Hue</h3><p class="role" style="margin-bottom:8px">Дешевле, но старые выключатели параллельно работать не будут.</p><ul class="mn"><li><span class="sg">−</span><span>Philips WiZ (Wi-Fi, Matter)</span></li><li><span class="sg">−</span><span>Xiaomi — см. <a href="#xiaomi">раздел выше</a> (только 220 В)</span></li></ul></div>
-    </div>
-
-    <div class="grid stg" style="margin-top:24px">
-      <article class="card rv">
-        <div class="ph"><img src="img/hueessential.jpg" alt="Philips Hue Essential A19 E26, упаковка из 4 ламп" loading="lazy" width="900" height="900"></div>
-        <div class="cb">
-          <span class="tag ok">Путь A · лучший вариант при 127 В</span>
-          <h3>Philips Hue Essential A19 (E26) — с Amazon Бразилии</h3>
-          <p class="role">Цветная, 800 лм, 8,8 Вт, Zigbee + Bluetooth. Работает с Hue Bridge, модулями и приложением «Дом» (через мост).</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span><b>~R$ 98–139 за лампу</b>: упаковка из 4 — R$ 391–557</span></li><li><span class="sg">+</span><span>Стартовый набор «мост + 2 лампы» — R$ 675,92</span></li><li><span class="sg">+</span><span>Полностью совместима с Hue, «Домом» и модулями</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span><b>Американская версия: 120 В</b> — только для сети 127 В, в 220 В нельзя</span></li><li><span class="sg">−</span><span>Цоколь E26 (US) вместо E27: обычно вкручивается, но формально стандарты разные</span></li><li><span class="sg">−</span><span>Гарантия — американская; наличие нестабильное</span></li><li><span class="sg">−</span><span>Затемнение до 2% (у Hue — 0,2%)</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://www.amazon.com.br/Philips-Hue-Essential-2200K-6500K-regul%C3%A1vel/dp/B0FMGP1P6W" target="_blank" rel="noopener">Amazon BR — 4 шт.</a>, <a href="https://www.amazon.com.br/Philips-Hue-Essential-Starter-Kit/dp/B0FMGJNP2W" target="_blank" rel="noopener">Amazon BR — стартовый набор</a>, <a href="https://www.philips-hue.com/en-us/p/hue-white-and-color-ambiance-essential-a19-e26-smart-bulb-800-lm-88w-4-pack/046677592592" target="_blank" rel="noopener">Hue US — 120 В</a>, <a href="https://www.philips-hue.com/pt-br/support/article/Philips-Hue-and-Philips-Hue-Essential/000014" target="_blank" rel="noopener">Hue BR — Hue vs Essential</a></div>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="ph"><div class="nophoto"><b>Фото нет:</b> конкретную модель не выбирали — в Бразилии сторонние Zigbee-лампы с ценой мы не нашли.</div></div>
-        <div class="cb">
-          <span class="tag alt">Путь A · если найдутся</span>
-          <h3>Сторонние Zigbee-лампы в мосте Hue (Innr и др.)</h3>
-          <p class="role">Подключаются к Hue Bridge, работают в приложении Hue, с пультами и датчиками Hue.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Обычно дешевле Hue (Innr GU10 цветной — €19,99 в Европе)</span></li><li><span class="sg">+</span><span>Расписание 20:00 в приложении Hue — подходит для нашей схемы</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Цен в Бразилии не нашли</span></li><li><span class="sg">−</span><span><b>Не видны в «Доме» и Siri</b> (Innr: Apple не разрешает)</span></li><li><span class="sg">−</span><span>Прошивку через Hue не обновить; Tuya мост не поддерживает</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://innr.com/blogs/getting-started/connecting-innr-zigbee-lights-with-philips-hue" target="_blank" rel="noopener">Innr</a>, <a href="https://innr.com/products/innr-smart-spot-colour-gu10-2025" target="_blank" rel="noopener">Innr GU10</a>, <a href="https://iconnecthue.com/supported-devices/" target="_blank" rel="noopener">iConnectHue</a></div>
-        </div>
-      </article>
-
-      <article class="card rv">
-        <div class="ph"><img src="img/wiz.jpg" alt="Цветная лампа Philips WiZ A60 E27" loading="lazy" width="900" height="900"></div>
-        <div class="cb">
-          <span class="tag alt">Путь B · самый дешёвый с «Домом»</span>
-          <h3>Philips WiZ Wi-Fi Color A60 E27</h3>
-          <p class="role">Wi-Fi лампа от Signify (как и Hue). Matter — работает с приложением «Дом», Alexa, Google. Хаб не нужен.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span><b>~R$ 80–140 за лампу</b> (средняя цена, август 2026)</span></li><li><span class="sg">+</span><span>Есть официальная версия на <b>127 В</b> для Бразилии</span></li><li><span class="sg">+</span><span>Без хаба и без электрика</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Старые выключатели параллельно не работают</span></li><li><span class="sg">−</span><span>Для автоматизаций в «Доме» снова нужна Apple TV</span></li><li><span class="sg">−</span><span>Wi-Fi: 15–30 ламп нагружают роутер</span></li><li><span class="sg">−</span><span>Версию на 220 В не проверяли</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://www.wizconnected.com/pt-br/p/lampada-colorida-a60-e27/8718699787370" target="_blank" rel="noopener">WiZ BR — 127 В, Matter</a>, <a href="https://exame.com/tecnologia/examelab/as-melhores-lampadas-inteligentes-que-testamos-em-2026-do-basico-ao-premium/" target="_blank" rel="noopener">Exame — цена</a></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="subh rv"><span class="n">R$</span>Сколько стоит на 15 ламп</div>
-    <div class="tblw rv">
-      <table class="tbl">
-        <thead><tr><th>Вариант</th><th>Расчёт</th><th>Итого (без модулей)</th><th>Выключатели параллельно</th><th>Сеть</th></tr></thead>
-        <tbody>
-          <tr><td><b>Hue White and Color</b> (основной план)</td><td>Bridge R$ 496–690 + 15 × R$ 329–486</td><td><b>R$ 5.431–7.980</b></td><td>Да</td><td>127 и 220 В</td></tr>
-          <tr><td><b>Hue Essential</b> (Amazon BR, US)</td><td>Набор «мост + 2» R$ 675,92 + 4 упаковки по 4 × R$ 391–557 = 18 ламп</td><td><b>R$ 2.240–2.904</b><br><small>за 18 ламп</small></td><td>Да</td><td>Только 127 В</td></tr>
-          <tr><td><b>Philips WiZ</b></td><td>15 × R$ 80–140, хаб не нужен</td><td><b>R$ 1.200–2.100</b></td><td>Нет</td><td>127 В (220 В не проверяли)</td></tr>
-          <tr><td><b>Xiaomi</b></td><td>15 × R$ 120–201 (+ Hub 2 для кнопок)</td><td><b>R$ 1.800–3.015</b></td><td>Нет</td><td>Только 220 В</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="role" style="margin-top:12px;font-size:14px">Модули за выключателями в итог не входят: в Бразилии их почти не продают (за рубежом ~€40 / $56 за штуку). Нужно столько модулей, сколько выключателей.</p>
-
-    <div class="verdict">
-      <div class="vd y rv"><h4>Если сеть 127 В</h4><ul><li><b>Hue Bridge + Hue Essential (US)</b> — в 2–3 раза дешевле обычных Hue, и сохраняются модули, «Дом» и Siri.</li><li>Ещё дешевле — WiZ, но без параллельных выключателей.</li></ul></div>
-      <div class="vd n rv" style="background:#F2F4F7;border-color:#DDE1E7"><h4 style="color:#3A3F47">Если сеть 220 В</h4><ul><li>Hue Essential (US) не подходит. Остаются обычные Hue в бразильской версии 220 В или смешивание со сторонними Zigbee-лампами.</li><li>Без параллельных выключателей — Xiaomi.</li></ul></div>
     </div>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="eyebrow">Важно до покупки</div>
-    <h2 class="rv">Подводные камни</h2>
-    <div class="warn stg" style="margin-top:28px">
-      <div class="w rv"><h4>Напряжение 127 или 220 В</h4><p>В Бразилии зависит от города. Лампа на 127 В в сети 220 В выйдет из строя — это первое, что нужно знать.</p></div>
-      <div class="w rv"><h4>Люстры со встроенными светодиодами</h4><p>Лампу в них не заменить — понадобится отдельное решение для каждой.</p></div>
-      <div class="w rv"><h4>Лимит моста</h4><p>Модули за выключателями тоже считаются устройствами. 50 на обычный Bridge, 150+ на Bridge Pro.</p></div>
-      <div class="w rv"><h4>Красный — тусклее</h4><p>У цветных ламп красный канал слабее белого. Для вечернего режима хорошо, но рабочим светом это не будет.</p></div>
+    <h2 class="rv">Все варианты на 15 ламп</h2>
+    <div class="tw rv">
+      <table>
+        <thead><tr><th>Вариант</th><th>Цена</th><th>Выключатели работают</th><th>Сеть</th><th>«Дом» и Siri</th></tr></thead>
+        <tbody>
+          <tr class="best"><td><div class="pn"><img src="img/hueessential.jpg" alt="Hue Essential">Hue Essential ★</div></td><td><b>R$ 2.240–2.904</b></td><td class="y">Да</td><td>127 В</td><td class="y">Да</td></tr>
+          <tr><td><div class="pn"><img src="img/huebulb.jpg" alt="Hue White and Color">Hue обычные</div></td><td>R$ 5.431–7.980</td><td class="y">Да</td><td>127 / 220 В</td><td class="y">Да</td></tr>
+          <tr><td><div class="pn"><img src="img/wiz.jpg" alt="Philips WiZ">Philips WiZ</div></td><td>R$ 1.200–2.100</td><td class="n">Нет</td><td>127 В</td><td>Нужна Apple TV</td></tr>
+          <tr><td><div class="pn"><img src="img/xiaomibulb.png" alt="Xiaomi Mi LED Smart Bulb Essential">Xiaomi</div></td><td>R$ 1.800–3.015</td><td class="n">Нет</td><td>220 В</td><td class="n">Нет</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:10px">Цены — бразильские магазины, декабрь 2026; модули в сумму не входят. У Hue Essential — 18 ламп (продаются упаковками).</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Важно</h2>
+    <div class="warn">
+      <div class="w rv"><b>Напряжение</b>Лампу на 127 В нельзя включать в 220 В — сгорит.</div>
+      <div class="w rv"><b>Электрик</b>Нужен только для модулей за выключателями.</div>
+      <div class="w rv"><b>Без интернета</b>Что расписание срабатывает офлайн, проверим после установки.</div>
     </div>
   </div>
 </section>
 
-<section id="next" class="night">
+<section class="ask">
   <div class="wrap">
-    <div class="eyebrow" style="color:#FF8A92">Шаг 3</div>
-    <h2 class="rv">Что нужно, чтобы собрать список покупок</h2>
-    <p class="lead rv">После ответов — конкретные модели с фото, ценами и количеством.</p>
-    <ol class="q stg">
-      <li class="rv">Напряжение в сети — 127 или 220 В (или город).</li>
-      <li class="rv">Сколько комнат и точек света; цоколи — E27, E14, GU10; есть ли люстры со встроенными LED.</li>
-      <li class="rv">Есть ли проходные выключатели (одна люстра — из двух мест) и двухклавишные.</li>
-      <li class="rv">Есть ли нейтраль в коробках выключателей (спросить электрика; если неизвестно — берём батарейные модули).</li>
-      <li class="rv">Какой примерно бюджет.</li>
-    </ol>
+    <p class="rv">Нужно знать одно: в квартире 127 или 220 В?<small>После этого — точный список покупок.</small></p>
   </div>
 </section>
 
-<section style="padding:64px 0 32px">
-  <div class="wrap">
-    <div class="eyebrow">Источники</div>
-    <ul class="sources">
-      <li><a href="https://support.apple.com/en-ke/102557" target="_blank" rel="noopener">Apple Support — HomePod/Apple TV как центр дома</a></li>
-      <li><a href="https://support.apple.com/es-lamr/HT207057" target="_blank" rel="noopener">Apple Support — центр дома, автоматизации, iPad</a></li>
-      <li><a href="https://community.hueessentials.com/t/turns-on-at-wrong-time/4240" target="_blank" rel="noopener">Hue Essentials — автоматизации хранятся в мосте</a></li>
-      <li><a href="https://www.smarthomeassistent.de/philips-hue-brauche-ich-eine-internetverbindung-fuer-automatisierungen/" target="_blank" rel="noopener">smarthomeassistent.de — Hue без интернета</a></li>
-      <li><a href="https://support.apple.com/es-lamr/102313" target="_blank" rel="noopener">Apple Support — сцены и автоматизации в «Доме»</a></li>
-      <li><a href="https://tecnoblog.net/noticias/nova-apple-tv-4k-chega-com-precos-ate-40-mais-baratos-e-modelo-com-128-gb/" target="_blank" rel="noopener">Tecnoblog — Apple TV 4K в Бразилии (2022)</a></li>
-      <li><a href="https://canaltech.com.br/gadgets/homepod-mini-chega-a-mais-tres-paises-mas-brasil-segue-de-fora-187351/" target="_blank" rel="noopener">Canaltech — HomePod mini и Бразилия</a></li>
-      <li><a href="https://macmagazine.com.br/post/2022/03/20/review-homepod-mini-vale-a-pena-para-brasileiros/" target="_blank" rel="noopener">MacMagazine — обзор HomePod mini</a></li>
-      <li><a href="https://www.philips-hue.com/pt-br/p/hue-bridge/8718696511800" target="_blank" rel="noopener">Philips Hue BR — Hue Bridge</a></li>
-      <li><a href="https://www.showmetech.com.br/lampadas-inteligentes-philips-hue-brasil/" target="_blank" rel="noopener">Showmetech — Philips Hue в Бразилии (127/220 В)</a></li>
-      <li><a href="https://tecnoblog.net/noticias/philips-hue-lampadas-conectadas-preco-brasil/" target="_blank" rel="noopener">Tecnoblog — Hue в Бразилии, R$ 349</a></li>
-      <li><a href="https://www.philips-hue.com/pt-br/support/product/wall-switch-module/100015" target="_blank" rel="noopener">Hue BR — Wall Switch Module</a></li>
-      <li><a href="https://www.philips-hue.com/pt-br/support/article/hue-in-wall-solutions/0000016" target="_blank" rel="noopener">Hue — встраиваемые решения</a></li>
-      <li><a href="https://lista.mercadolivre.com.br/aqara-hub-m3" target="_blank" rel="noopener">Mercado Livre — Aqara Hub M3</a></li>
-      <li><a href="https://www.kabum.com.br/produto/894062/hub-controlador-m3-aqara-matter-automacao-casa-preto" target="_blank" rel="noopener">KaBuM — Aqara Hub M3</a></li>
-      <li><a href="https://aqara.cn/en/product/single-switch-module-t1-no-neutral/" target="_blank" rel="noopener">Aqara — Single Switch Module T1</a></li>
-      <li><a href="https://community.home-assistant.io/t/aqara-h1-switch-looses-power/450290" target="_blank" rel="noopener">Форум HA — Aqara без нейтрали</a></li>
-      <li><a href="https://community.home-assistant.io/t/shelly-gen4-zigbee-mode/888242" target="_blank" rel="noopener">Форум HA — Shelly Gen4 Zigbee</a></li>
-      <li><a href="https://www.mi.com/global/product/xiaomi-smart-home-hub-2/" target="_blank" rel="noopener">mi.com — Xiaomi Smart Home Hub 2</a></li>
-      <li><a href="https://www.mi.com/br/product/mi-led-smart-bulb-essential-white-and-color/" target="_blank" rel="noopener">mi.com/br — Mi LED Smart Bulb Essential (220–240 В)</a></li>
-      <li><a href="https://www.pichau.com.br/interruptor-sem-fio-xiaomi-mi-wireless-switch-branco-xm387bra" target="_blank" rel="noopener">Pichau — Mi Wireless Switch</a></li>
-      <li><a href="https://www.mi.com/uk/support/faq/details/KA-599894/" target="_blank" rel="noopener">Xiaomi — FAQ Smart Home Hub 2</a></li>
+<div class="wrap">
+  <details>
+    <summary>Источники</summary>
+    <ul>
       <li><a href="https://www.amazon.com.br/Philips-Hue-Essential-2200K-6500K-regul%C3%A1vel/dp/B0FMGP1P6W" target="_blank" rel="noopener">Amazon BR — Hue Essential, 4 шт.</a></li>
-      <li><a href="https://www.amazon.com.br/Philips-Hue-Essential-Starter-Kit/dp/B0FMGJNP2W" target="_blank" rel="noopener">Amazon BR — Hue Essential Starter Kit</a></li>
-      <li><a href="https://www.philips-hue.com/en-us/p/hue-white-and-color-ambiance-essential-a19-e26-smart-bulb-800-lm-88w-4-pack/046677592592" target="_blank" rel="noopener">Hue US — Essential A19, 120 В</a></li>
-      <li><a href="https://www.wizconnected.com/pt-br/p/lampada-colorida-a60-e27/8718699787370" target="_blank" rel="noopener">WiZ BR — Color A60 127 В</a></li>
-      <li><a href="https://exame.com/tecnologia/examelab/as-melhores-lampadas-inteligentes-que-testamos-em-2026-do-basico-ao-premium/" target="_blank" rel="noopener">Exame — лампы 2026, цена WiZ</a></li>
-      <li><a href="https://www.abastece.com.br/products/l-mpada-philips-hue-white-color-ambiance-9w-a60-rgb-e27-929002261602-929002261502" target="_blank" rel="noopener">Abastece — Hue White and Color</a></li>
-      <li><a href="https://lista.mercadolivre.com.br/philips-hue-e27" target="_blank" rel="noopener">Mercado Livre — Hue E27</a></li>
+      <li><a href="https://www.amazon.com.br/Philips-Hue-Essential-Starter-Kit/dp/B0FMGJNP2W" target="_blank" rel="noopener">Amazon BR — Hue Essential, набор с мостом</a></li>
+      <li><a href="https://www.philips-hue.com/en-us/p/hue-white-and-color-ambiance-essential-a19-e26-smart-bulb-800-lm-88w-4-pack/046677592592" target="_blank" rel="noopener">Hue US — Essential, 120 В</a></li>
       <li><a href="https://www.loja.lighting.philips.com/philips-hue-bridge-hub-de-conexao-para-philips-hue-929001180601_pai/p" target="_blank" rel="noopener">Philips BR — Hue Bridge</a></li>
       <li><a href="https://abastece.com.br/products/philips-hue-bridge-hub-de-conexao-para-iluminacao-inteligente-1" target="_blank" rel="noopener">Abastece — Hue Bridge</a></li>
-      <li><a href="https://antihype.com.br/c/hardware/philips-hue-bridge-pro-preco-sobe/" target="_blank" rel="noopener">Antihype — Bridge и Bridge Pro в Бразилии</a></li>
-      <li><a href="https://eradigital.com/extensoes-tomadas/23824-philips-hue-wall-switch-module-8719514318045" target="_blank" rel="noopener">Era Digital — Wall Switch Module (PT)</a></li>
-      <li><a href="https://www.tejar.com/philips-hue-wall-switch-module" target="_blank" rel="noopener">Tejar — Wall Switch Module (US)</a></li>
-      <li><a href="https://innr.com/blogs/getting-started/connecting-innr-zigbee-lights-with-philips-hue" target="_blank" rel="noopener">Innr — лампы в мосте Hue</a></li>
-      <li><a href="https://www.home-assistant.io/green/" target="_blank" rel="noopener">Home Assistant Green</a></li>
+      <li><a href="https://www.abastece.com.br/products/l-mpada-philips-hue-white-color-ambiance-9w-a60-rgb-e27-929002261602-929002261502" target="_blank" rel="noopener">Abastece — лампа Hue</a></li>
+      <li><a href="https://lista.mercadolivre.com.br/philips-hue-e27" target="_blank" rel="noopener">Mercado Livre — Hue E27</a></li>
+      <li><a href="https://www.showmetech.com.br/lampadas-inteligentes-philips-hue-brasil/" target="_blank" rel="noopener">Showmetech — Hue 127/220 В</a></li>
+      <li><a href="https://www.philips-hue.com/pt-br/support/product/wall-switch-module/100015" target="_blank" rel="noopener">Hue BR — Wall Switch Module</a></li>
+      <li><a href="https://eradigital.com/extensoes-tomadas/23824-philips-hue-wall-switch-module-8719514318045" target="_blank" rel="noopener">Era Digital — модуль (PT)</a></li>
+      <li><a href="https://www.tejar.com/philips-hue-wall-switch-module" target="_blank" rel="noopener">Tejar — модуль (US)</a></li>
+      <li><a href="https://support.apple.com/es-lamr/HT207057" target="_blank" rel="noopener">Apple — центр дома</a></li>
+      <li><a href="https://community.hueessentials.com/t/turns-on-at-wrong-time/4240" target="_blank" rel="noopener">Hue Essentials — расписание в мосте</a></li>
+      <li><a href="https://www.wizconnected.com/pt-br/p/lampada-colorida-a60-e27/8718699787370" target="_blank" rel="noopener">WiZ BR — лампа 127 В</a></li>
+      <li><a href="https://exame.com/tecnologia/examelab/as-melhores-lampadas-inteligentes-que-testamos-em-2026-do-basico-ao-premium/" target="_blank" rel="noopener">Exame — цена WiZ</a></li>
+      <li><a href="https://www.mi.com/br/product/mi-led-smart-bulb-essential-white-and-color/" target="_blank" rel="noopener">mi.com/br — лампа Xiaomi, 220–240 В</a></li>
     </ul>
-  </div>
-</section>
+  </details>
+</div>
 </main>
 
-<footer>
-  <div class="wrap">Фото устройств — с официальных сайтов производителей (Apple, Philips Hue/Signify, Aqara, Shelly, Xiaomi, Home Assistant). Цены — ориентиры из источников разных лет; перед покупкой проверить актуальные. Страница закрыта от индексации поисковиками.</div>
-</footer>
+<footer><div class="wrap">Фото — с сайтов производителей. Страница закрыта от поисковиков.</div></footer>
 
 <script type="module">
   import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const show = (els, d = 0) => animate(els, { opacity: [0, 1], transform: ["translateY(24px)", "translateY(0)"] },
-    { duration: reduce ? 0 : 0.6, delay: reduce ? 0 : d, easing: [0.22, 1, 0.36, 1] })
-    .finished.then(() => [].concat(els instanceof NodeList ? [...els] : els).forEach(e => {
-      e.classList.remove("rv"); e.style.transform = ""; e.style.opacity = "";
-    }));
-  // группы — со stagger
-  document.querySelectorAll(".stg").forEach(g => {
-    inView(g, () => { show(g.querySelectorAll(":scope > .rv"), stagger(0.08)); }, { amount: 0.15 });
-  });
-  // одиночные элементы
-  document.querySelectorAll(".rv").forEach(el => {
-    if (el.parentElement.classList.contains("stg") || el.closest(".flow")) return;
-    inView(el, () => { show(el); }, { amount: 0.2 });
-  });
-  // микро-анимация при нажатии на карточку
-  if (!reduce) document.querySelectorAll(".card").forEach(c => {
-    c.addEventListener("pointerdown", () => animate(c, { scale: 0.985 }, { duration: 0.12 }));
-    ["pointerup", "pointerleave"].forEach(e => c.addEventListener(e, () => animate(c, { scale: 1 }, { duration: 0.2 })));
-  });
+  const done = els => els.forEach(e => { e.classList.remove("rv"); e.style.opacity = ""; e.style.transform = ""; });
+  const groups = new Map();
+  document.querySelectorAll(".rv").forEach(el => { const p = el.parentElement; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(el); });
+  groups.forEach((els, parent) => inView(parent, () => {
+    animate(els, { opacity: [0, 1], transform: ["translateY(20px)", "translateY(0)"] },
+      { duration: reduce ? 0 : 0.55, delay: reduce ? 0 : stagger(0.08), easing: [0.22, 1, 0.36, 1] }).finished.then(() => done(els));
+  }, { amount: 0.15 }));
 </script>
 </body>
 </html>
