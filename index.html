@@ -107,17 +107,6 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 .js .rv{opacity:0;transform:translateY(20px)}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.item,.item:hover{transition:none;transform:none}html{scroll-behavior:auto}}
 
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:st}
-.steps>li{counter-increment:st;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px 16px 64px;box-shadow:var(--shadow)}
-.steps>li::before{content:counter(st);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
-.steps b.t{display:block;font-size:17px;margin-bottom:4px}
-.steps p{margin:0;color:#3A3A3C;font-size:15px}
-.steps ul{margin:6px 0 0;padding-left:18px;color:#3A3A3C;font-size:15px}
-.steps .tip{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
-.phase{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin:26px 0 10px}
-details.alt{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:15px;color:var(--fg)}
-details.alt summary{font-size:16px}
-details.alt ol{margin:10px 0 0;padding-left:20px;color:#3A3A3C}details.alt li{padding:3px 0}
 </style>
 <script>document.documentElement.classList.add('js');setTimeout(()=>document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'}),3500);</script>
 </head>
