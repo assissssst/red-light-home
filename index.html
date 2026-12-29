@@ -58,7 +58,8 @@ nav a.l:hover{background:var(--red-soft)}
 .node .ic{width:40px;height:40px;margin:0 auto 10px;border-radius:12px;background:var(--red-soft);display:grid;place-items:center;color:var(--red)}
 .arrow{display:grid;place-items:center;color:var(--red)}
 .flow{grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr}
-@media(max-width:860px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:36px}}
+.flow.f3{grid-template-columns:1fr 40px 1fr 40px 1fr}
+@media(max-width:860px){.flow,.flow.f3{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:36px}}
 
 /* summary pros/cons */
 .pc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -149,12 +150,13 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow rv">План умного дома · шаг 1–2 · 29.12.2026</div>
+    <div class="eyebrow rv">План умного дома · шаг 1–2 · обновлено 29.12.2026: без Apple TV</div>
     <h1 class="rv">Каждый вечер в 20:00 —<br><span>красный свет</span> по всей квартире</h1>
     <p class="rv">Автоматически, по комнатам, с управлением из iPhone. И чтобы привычные настенные выключатели продолжали работать параллельно автоматике.</p>
     <div class="pills rv">
-      <span class="pill">Платформа: <b>Apple HomeKit</b></span>
-      <span class="pill">Лампы: <b>Philips Hue (Zigbee)</b></span>
+      <span class="pill">Лампы и расписание: <b>Philips Hue (Zigbee)</b></span>
+      <span class="pill">Приложения: <b>Hue + «Дом» от Apple</b></span>
+      <span class="pill">Apple TV: <b>не нужна (можно позже)</b></span>
       <span class="pill">Страна: <b>Бразилия</b></span>
       <span class="pill">Телефоны: <b>у всех iPhone</b></span>
     </div>
@@ -165,16 +167,18 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
 <section id="how">
   <div class="wrap">
     <div class="eyebrow">Как это будет работать</div>
-    <h2 class="rv">Четыре звена</h2>
-    <p class="lead rv">Вы управляете из приложения «Дом». Apple TV — «мозг», который в 20:00 запускает сцену. Мост Hue держит связь с лампами и модулями за выключателями по Zigbee.</p>
-    <div class="flow stg">
-      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><b>iPhone</b><small>Приложение «Дом», Siri, виджеты, Apple Watch</small></div>
+    <h2 class="rv">Три звена — без Apple TV</h2>
+    <p class="lead rv">Мозг системы — мост Hue Bridge: он сам в 20:00 включает красный, держит связь с лампами и модулями за выключателями по Zigbee. Вы управляете из приложения Hue (в том числе вне дома) и из приложения «Дом» от Apple, когда вы дома.</p>
+    <div class="flow f3 stg">
+      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><b>iPhone</b><small>Приложение Hue (дома и вне дома) + «Дом» и Siri дома</small></div>
       <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2"/></svg></div><b>Apple TV 4K</b><small>Центр дома: автоматизация «каждый день 20:00 → Красный вечер»</small></div>
-      <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/></svg></div><b>Hue Bridge</b><small>Zigbee-хаб, передаёт команды лампам и модулям</small></div>
+      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/></svg></div><b>Hue Bridge</b><small>Хранит и сам запускает расписание «каждый день 20:00 → красный»</small></div>
       <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div><b>Лампы + модули</b><small>Цветные лампы Hue и модули за обычными выключателями</small></div>
+    </div>
+    <div class="pc" style="margin-top:24px">
+      <div class="w rv"><h4>Почему можно без Apple TV</h4><p>Apple TV (центр дома) нужна только для автоматизаций и удалённого доступа <i>в приложении «Дом»</i>. Расписание же можно завести в приложении Hue: по отзывам пользователей, оно хранится в самом мосте и срабатывает без телефона и даже без интернета. Официального подтверждения Philips мы не нашли — <b>после монтажа проверим: отключим интернет и дождёмся 20:00</b>.</p></div>
+      <div class="w rv" style="background:#F2F4F7;border-color:#DDE1E7"><h4 style="color:#3A3F47">Apple TV — по желанию, позже</h4><p>Если захочется управлять из «Дома» вне квартиры, строить общие автоматизации с техникой других брендов или нужен Thread — докупаем Apple TV 4K (Wi-Fi + Ethernet). Ничего переделывать не придётся: она подхватит уже настроенные лампы.</p></div>
     </div>
   </div>
 </section>
@@ -182,28 +186,31 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
 <section id="summary" style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow">Итог по выбранной схеме</div>
-    <h2 class="rv">Плюсы и минусы схемы HomeKit + Hue</h2>
+    <h2 class="rv">Плюсы и минусы схемы «Hue без Apple TV»</h2>
     <p class="lead rv">Почему именно так — и чем за это придётся заплатить.</p>
     <div class="pc">
       <div class="box plus rv">
         <h3><span class="sg" style="background:var(--plus-soft);color:var(--plus)">+</span>Плюсы</h3>
         <ul class="pl">
-          <li><span class="sg">+</span><span>Самое удобное приложение: комнаты, сцены, виджеты, пункт управления, Siri, часы — у всех iPhone, никто не остаётся «за бортом».</span></li>
-          <li><span class="sg">+</span><span>Автоматизации HomeKit выполняет центр дома (Apple TV) у вас в квартире, а не облако стороннего сервиса.</span></li>
+          <li><span class="sg">+</span><span><b>Экономия на Apple TV</b> — на старте продаж в 2022 г. она стоила R$ 1.699.</span></li>
+          <li><span class="sg">+</span><span>Красный в 20:00 включает сам мост Hue у вас дома — телефон для этого не нужен.</span></li>
+          <li><span class="sg">+</span><span>Дома — приложение «Дом», Siri и виджеты на iPhone; вне дома — приложение Hue через интернет.</span></li>
           <li><span class="sg">+</span><span>Zigbee-лампы образуют сеть-«паутину» и не нагружают Wi-Fi-роутер, даже если ламп 20–30.</span></li>
           <li><span class="sg">+</span><span>Всё железо для света — от одного производителя (Hue), официально продаётся в Бразилии, лампы выпускались в версиях 127 В и 220 В.</span></li>
           <li><span class="sg">+</span><span>У Hue есть готовый модуль, чтобы обычные выключатели работали параллельно автоматике.</span></li>
-          <li><span class="sg">+</span><span>Apple TV версии Wi-Fi + Ethernet поддерживает Thread — задел под устройства Matter в будущем.</span></li>
+          <li><span class="sg">+</span><span>Apple TV можно добавить позже, ничего не переделывая.</span></li>
         </ul>
       </div>
       <div class="box minus rv">
         <h3><span class="sg" style="background:var(--minus-soft);color:var(--minus)">−</span>Минусы</h3>
         <ul class="mn">
           <li><span class="sg">−</span><span><b>Дорого.</b> Hue — одна из самых дорогих систем; на 15–20 точек сумма будет заметной.</span></li>
-          <li><span class="sg">−</span><span>Нужна Apple TV как центр дома — без неё автоматизация в 20:00 не сработает. HomePod в Бразилии официально не продаётся.</span></li>
+          <li><span class="sg">−</span><span>Расписание настраивается в приложении Hue, а не в «Доме»: два приложения для света.</span></li>
+          <li><span class="sg">−</span><span>Вне дома «Дом» не работает — только приложение Hue. Нет общих автоматизаций HomeKit с устройствами других брендов и нет Thread.</span></li>
+          <li><span class="sg">−</span><span>Работа расписания без интернета подтверждена только отзывами пользователей — проверим на месте.</span></li>
           <li><span class="sg">−</span><span>Модули за выключателями ставит электрик — нужно перекоммутировать провода.</span></li>
           <li><span class="sg">−</span><span>Обычный Hue Bridge держит до 50 ламп и аксессуаров; при большом числе точек нужен Bridge Pro (150+).</span></li>
-          <li><span class="sg">−</span><span>Пылесос и прочая техника Xiaomi остаются в Mi Home — два приложения вместо одного.</span></li>
+          <li><span class="sg">−</span><span>Пылесос и прочая техника Xiaomi остаются в Mi Home — ещё одно приложение.</span></li>
           <li><span class="sg">−</span><span>Красный на цветных лампах обычно заметно тусклее белого — для вечера это нормально, но ярко не будет.</span></li>
         </ul>
       </div>
@@ -218,19 +225,6 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
     <p class="lead rv">Цены — ориентиры из найденных источников; часть данных устарела, перед покупкой проверяем актуальные.</p>
     <div class="grid stg">
 
-      <article class="card rv">
-        <div class="ph"><img src="img/appletv.png" alt="Apple TV 4K с пультом Siri Remote" loading="lazy" width="1200" height="630"></div>
-        <div class="cb">
-          <span class="tag">Центр дома</span>
-          <h3>Apple TV 4K — Wi-Fi + Ethernet, 128 ГБ</h3>
-          <p class="role">Запускает автоматизации HomeKit, даёт удалённый доступ к дому. Именно эта версия — с Thread.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Официально продаётся в Бразилии</span></li><li><span class="sg">+</span><span>Thread и Ethernet</span></li><li><span class="sg">+</span><span>Заодно — обычная ТВ-приставка</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>На старте в 2022 г. — R$ 1.699 (текущую цену не нашли)</span></li><li><span class="sg">−</span><span>Должна быть всегда включена</span></li><li><span class="sg">−</span><span>Версия только Wi-Fi (64 ГБ) — без Thread</span></li></ul></div>
-          </div>
-          <div class="src">Источники: <a href="https://tecnoblog.net/noticias/nova-apple-tv-4k-chega-com-precos-ate-40-mais-baratos-e-modelo-com-128-gb/" target="_blank" rel="noopener">Tecnoblog</a>, <a href="https://support.apple.com/en-ke/102557" target="_blank" rel="noopener">Apple Support — центр дома</a></div>
-        </div>
-      </article>
 
       <article class="card rv">
         <div class="ph"><img src="img/huebridge.jpg" alt="Мост Philips Hue Bridge" loading="lazy" width="900" height="900"></div>
@@ -274,6 +268,20 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
         </div>
       </article>
 
+
+      <article class="card rv">
+        <div class="ph"><img src="img/appletv.png" alt="Apple TV 4K с пультом Siri Remote" loading="lazy" width="1200" height="630"></div>
+        <div class="cb">
+          <span class="tag alt">По желанию — можно купить позже</span>
+          <h3>Apple TV 4K — Wi-Fi + Ethernet, 128 ГБ</h3>
+          <p class="role">Сейчас не нужна: расписание запускает мост Hue. Пригодится, если захочется автоматизаций и удалённого доступа в «Доме». Брать именно эту версию — с Thread.</p>
+          <div class="cols">
+            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Официально продаётся в Бразилии</span></li><li><span class="sg">+</span><span>Thread и Ethernet</span></li><li><span class="sg">+</span><span>Заодно — обычная ТВ-приставка</span></li></ul></div>
+            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>На старте в 2022 г. — R$ 1.699 (текущую цену не нашли)</span></li><li><span class="sg">−</span><span>Должна быть всегда включена</span></li><li><span class="sg">−</span><span>Версия только Wi-Fi (64 ГБ) — без Thread</span></li></ul></div>
+          </div>
+          <div class="src">Источники: <a href="https://tecnoblog.net/noticias/nova-apple-tv-4k-chega-com-precos-ate-40-mais-baratos-e-modelo-com-128-gb/" target="_blank" rel="noopener">Tecnoblog</a>, <a href="https://support.apple.com/en-ke/102557" target="_blank" rel="noopener">Apple Support — центр дома</a></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -313,7 +321,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
     <h2 class="rv">Что можно сделать иначе</h2>
     <p class="lead rv">По каждому звену — запасные варианты с их плюсами и минусами.</p>
 
-    <div class="subh rv"><span class="n">1</span>Вместо Apple TV как центра дома</div>
+    <div class="subh rv"><span class="n">1</span>Если понадобится центр дома — вместо Apple TV</div>
     <div class="grid stg">
       <article class="card rv">
         <div class="ph"><img src="img/homepod.png" alt="Колонка Apple HomePod mini" loading="lazy" width="800" height="420"></div>
@@ -433,6 +441,8 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="rej stg">
       <div class="rj rv"><h4>Яндекс Алиса</h4><p>Не работает в Бразилии — вариант отпал сразу.</p></div>
       <div class="rj rv"><h4>Mi Home как основа света</h4><p>Остаётся для пылесоса и техники Xiaomi, но свет — в HomeKit: удобнее приложение и меньше зависимость от облака.</p></div>
+      <div class="rj rv"><h4>iPad как центр дома</h4><p>В новой архитектуре приложения «Дом» iPad центром дома быть не может.</p></div>
+      <div class="rj rv"><h4>Автоматизация «Команд» на iPhone</h4><p>Срабатывает, только если телефон дома и заряжен — для ежедневного расписания ненадёжно.</p></div>
       <div class="rj rv"><h4>Wi-Fi лампы</h4><p>Десятки ламп перегружают обычный роутер, сценарии идут через облако. Подходят только для 2–3 штук.</p></div>
     </div>
   </div>
@@ -461,7 +471,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
       <li class="rv">Сколько комнат и точек света; цоколи — E27, E14, GU10; есть ли люстры со встроенными LED.</li>
       <li class="rv">Есть ли проходные выключатели (одна люстра — из двух мест) и двухклавишные.</li>
       <li class="rv">Есть ли нейтраль в коробках выключателей (спросить электрика; если неизвестно — берём батарейные модули).</li>
-      <li class="rv">Есть ли уже Apple TV и какой примерно бюджет.</li>
+      <li class="rv">Какой примерно бюджет.</li>
     </ol>
   </div>
 </section>
@@ -471,6 +481,9 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="eyebrow">Источники</div>
     <ul class="sources">
       <li><a href="https://support.apple.com/en-ke/102557" target="_blank" rel="noopener">Apple Support — HomePod/Apple TV как центр дома</a></li>
+      <li><a href="https://support.apple.com/es-lamr/HT207057" target="_blank" rel="noopener">Apple Support — центр дома, автоматизации, iPad</a></li>
+      <li><a href="https://community.hueessentials.com/t/turns-on-at-wrong-time/4240" target="_blank" rel="noopener">Hue Essentials — автоматизации хранятся в мосте</a></li>
+      <li><a href="https://www.smarthomeassistent.de/philips-hue-brauche-ich-eine-internetverbindung-fuer-automatisierungen/" target="_blank" rel="noopener">smarthomeassistent.de — Hue без интернета</a></li>
       <li><a href="https://support.apple.com/es-lamr/102313" target="_blank" rel="noopener">Apple Support — сцены и автоматизации в «Доме»</a></li>
       <li><a href="https://tecnoblog.net/noticias/nova-apple-tv-4k-chega-com-precos-ate-40-mais-baratos-e-modelo-com-128-gb/" target="_blank" rel="noopener">Tecnoblog — Apple TV 4K в Бразилии (2022)</a></li>
       <li><a href="https://canaltech.com.br/gadgets/homepod-mini-chega-a-mais-tres-paises-mas-brasil-segue-de-fora-187351/" target="_blank" rel="noopener">Canaltech — HomePod mini и Бразилия</a></li>
