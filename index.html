@@ -128,6 +128,18 @@ ul.pl .sg{background:var(--plus-soft);color:var(--plus)} ul.mn .sg{background:va
 .sources li{break-inside:avoid;padding:3px 0}
 footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 
+
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);font-size:15px}
+.tbl th,.tbl td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#F6F4F1}
+.tbl tr:last-child td{border-bottom:0}
+.tblw{overflow-x:auto;margin-top:20px}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+@media(max-width:760px){.verdict{grid-template-columns:1fr}}
+.vd{border-radius:var(--r);padding:20px 22px}
+.vd.y{background:var(--plus-soft);border:1px solid #C9E6D3}.vd.n{background:var(--minus-soft);border:1px solid #F4C9C4}
+.vd h4{margin:0 0 6px;font-size:17px}.vd.y h4{color:var(--plus)}.vd.n h4{color:var(--minus)}
+.vd ul{margin:0;padding-left:18px}.vd li{padding:3px 0;font-size:15px}
 /* motion: скрываем только если JS работает */
 .js .rv{opacity:0;transform:translateY(24px)}
 @media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none}.card,.card:hover{transition:none;transform:none}html{scroll-behavior:auto}}
@@ -144,6 +156,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
     <a class="l" href="#parts">Компоненты</a>
     <a class="l" href="#switches">Выключатели</a>
     <a class="l" href="#alts">Альтернативы</a>
+    <a class="l" href="#xiaomi">Вариант Xiaomi</a>
     <a class="l" href="#next">Что дальше</a>
   </div>
 </nav>
@@ -354,7 +367,7 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="subh rv"><span class="n">2</span>Вместо Philips Hue как системы ламп</div>
     <div class="grid stg">
       <article class="card rv">
-        <div class="ph cover"><img src="img/aqaram3.jpg" alt="Хаб Aqara Hub M3" loading="lazy" width="815" height="320"></div>
+        <div class="ph cover"><img src="img/aqaram3.jpg" alt="Хаб Aqara Hub M3" loading="lazy" width="815" height="1024" style="object-position:center 8%"></div>
         <div class="cb">
           <span class="tag alt">Дешевле</span>
           <h3>Aqara Hub M3 + лампы Aqara</h3>
@@ -364,19 +377,6 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
             <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Хаб на Mercado Livre — ~R$ 606–1.651</span></li><li><span class="sg">−</span><span>Лампы Aqara в BR официально не нашли — импорт</span></li><li><span class="sg">−</span><span>По словам продавца, M3 работает только с Zigbee-устройствами Aqara</span></li><li><span class="sg">−</span><span>Нет надёжного решения для выключателей (см. ниже)</span></li></ul></div>
           </div>
           <div class="src">Источники: <a href="https://lista.mercadolivre.com.br/aqara-hub-m3" target="_blank" rel="noopener">Mercado Livre</a>, <a href="https://www.kabum.com.br/produto/894062/hub-controlador-m3-aqara-matter-automacao-casa-preto" target="_blank" rel="noopener">KaBuM</a></div>
-        </div>
-      </article>
-      <article class="card rv">
-        <div class="ph"><img src="img/xiaomihub.png" alt="Хаб Xiaomi Smart Home Hub 2" loading="lazy" width="800" height="800"></div>
-        <div class="cb">
-          <span class="tag alt">Знакомая экосистема</span>
-          <h3>Xiaomi Smart Home Hub 2 + Mi Home</h3>
-          <p class="role">Всё в одном приложении с пылесосом и другой техникой Xiaomi.</p>
-          <div class="cols">
-            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Zigbee 3.0, Bluetooth mesh, порт Ethernet</span></li><li><span class="sg">+</span><span>Одно приложение для всего Xiaomi</span></li><li><span class="sg">+</span><span>Обычно дешевле</span></li></ul></div>
-            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>В описании на mi.com HomeKit не упоминается</span></li><li><span class="sg">−</span><span>Перегруженное приложение, путаница с регионами серверов</span></li><li><span class="sg">−</span><span>Сильнее зависит от облака</span></li></ul></div>
-          </div>
-          <div class="src">Источник: <a href="https://www.mi.com/global/product/xiaomi-smart-home-hub-2/" target="_blank" rel="noopener">mi.com</a></div>
         </div>
       </article>
       <article class="card rv">
@@ -440,10 +440,114 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="subh rv"><span class="n">4</span>Платформы, которые отбросили</div>
     <div class="rej stg">
       <div class="rj rv"><h4>Яндекс Алиса</h4><p>Не работает в Бразилии — вариант отпал сразу.</p></div>
-      <div class="rj rv"><h4>Mi Home как основа света</h4><p>Остаётся для пылесоса и техники Xiaomi, но свет — в HomeKit: удобнее приложение и меньше зависимость от облака.</p></div>
+      <div class="rj rv"><h4>Mi Home как основа света</h4><p>Разобран отдельно — см. раздел <a href="#xiaomi">«Вариант Xiaomi»</a>.</p></div>
       <div class="rj rv"><h4>iPad как центр дома</h4><p>В новой архитектуре приложения «Дом» iPad центром дома быть не может.</p></div>
       <div class="rj rv"><h4>Автоматизация «Команд» на iPhone</h4><p>Срабатывает, только если телефон дома и заряжен — для ежедневного расписания ненадёжно.</p></div>
       <div class="rj rv"><h4>Wi-Fi лампы</h4><p>Десятки ламп перегружают обычный роутер, сценарии идут через облако. Подходят только для 2–3 штук.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="xiaomi" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Отдельный вариант</div>
+    <h2 class="rv">Всё на технике Xiaomi</h2>
+    <p class="lead rv">Свет — в том же приложении Mi Home (Xiaomi Home), что и пылесос. Расписание «каждый день 20:00 → красный» настраивается как сценарий в Mi Home.</p>
+
+    <div class="flow f3 stg">
+      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><b>iPhone</b><small>Приложение Mi Home: комнаты, сценарии, расписание</small></div>
+      <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div><b>Wi-Fi роутер + облако Xiaomi</b><small>Лампы подключаются напрямую к Wi-Fi. Хаб нужен только для кнопок</small></div>
+      <div class="arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node rv"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div><b>Лампы + кнопки</b><small>Цветные Wi-Fi лампы Xiaomi и беспроводные кнопки Zigbee</small></div>
+    </div>
+
+    <div class="pc" style="margin-top:24px">
+      <div class="box plus rv">
+        <h3><span class="sg" style="background:var(--plus-soft);color:var(--plus)">+</span>Плюсы</h3>
+        <ul class="pl">
+          <li><span class="sg">+</span><span><b>Намного дешевле:</b> лампа ~R$ 120–201 против ~R$ 349 у Hue (см. расчёт ниже).</span></li>
+          <li><span class="sg">+</span><span>Одно приложение для света, пылесоса и другой техники Xiaomi.</span></li>
+          <li><span class="sg">+</span><span>Лампа и кнопка официально продаются в Бразилии (mi.com/br, KaBuM, Pichau).</span></li>
+          <li><span class="sg">+</span><span>Лампам не нужен хаб — подключаются к Wi-Fi напрямую. Есть Alexa и Google Assistente.</span></li>
+          <li><span class="sg">+</span><span>Без электрика: лампы вкручиваются, кнопки клеятся.</span></li>
+        </ul>
+      </div>
+      <div class="box minus rv">
+        <h3><span class="sg" style="background:var(--minus-soft);color:var(--minus)">−</span>Минусы</h3>
+        <ul class="mn">
+          <li><span class="sg">−</span><span><b>Лампа рассчитана на 220–240 В</b> (официальная страница mi.com/br). Для квартиры с сетью 127 В не подходит.</span></li>
+          <li><span class="sg">−</span><span><b>Обычные выключатели параллельно работать не будут.</b> Модуля за выключатель у Xiaomi в Бразилии мы не нашли: старую клавишу фиксируем во «вкл», рядом — кнопка.</span></li>
+          <li><span class="sg">−</span><span>Wi-Fi лампы: при 15–30 штуках обычный роутер может не справляться.</span></li>
+          <li><span class="sg">−</span><span>Wi-Fi лампы не подключаются к хабу, поэтому расписание, вероятно, зависит от облака Xiaomi и интернета — нужно проверить.</span></li>
+          <li><span class="sg">−</span><span>Нет нативной работы с приложением «Дом» и Siri: в описании лампы на mi.com/br указаны только Alexa и Google.</span></li>
+          <li><span class="sg">−</span><span>Mi Home перегружен, бывают сложности с регионом серверов.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subh rv"><span class="n">X</span>Компоненты варианта Xiaomi</div>
+    <div class="grid stg">
+      <article class="card rv">
+        <div class="ph"><img src="img/xiaomibulb.png" alt="Лампа Xiaomi Mi LED Smart Bulb Essential (White and Color)" loading="lazy" width="800" height="800"></div>
+        <div class="cb">
+          <span class="tag">Лампы</span>
+          <h3>Mi LED Smart Bulb Essential (White and Color)</h3>
+          <p class="role">Цветная Wi-Fi лампа, E27, до 950 лм / 9 Вт, 16 млн цветов, 1700–6500 K.</p>
+          <div class="cols">
+            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>~R$ 120–201 в разных магазинах</span></li><li><span class="sg">+</span><span>Без хаба, сразу в Mi Home</span></li><li><span class="sg">+</span><span>Alexa и Google Assistente</span></li></ul></div>
+            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>220–240 В — не для сети 127 В</span></li><li><span class="sg">−</span><span>Wi-Fi 2,4 ГГц: нагрузка на роутер</span></li><li><span class="sg">−</span><span>HomeKit в описании нет</span></li></ul></div>
+          </div>
+          <div class="src">Источники: <a href="https://www.mi.com/br/product/mi-led-smart-bulb-essential-white-and-color/" target="_blank" rel="noopener">mi.com/br</a>, <a href="https://www.pontofrio.com.br/lampada-mi-led-smart-bulb-essential-xiaomi-prata/p/1576634387" target="_blank" rel="noopener">Ponto Frio</a>, <a href="https://www.pichau.com.br/lampada-xiaomi-mi-smart-led-bulb-essential-rgb-gpx4021gl" target="_blank" rel="noopener">Pichau</a></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="ph"><img src="img/xiaomihub.png" alt="Хаб Xiaomi Smart Home Hub 2" loading="lazy" width="800" height="800"></div>
+        <div class="cb">
+          <span class="tag">Хаб — только для кнопок</span>
+          <h3>Xiaomi Smart Home Hub 2</h3>
+          <p class="role">Нужен для Zigbee-кнопок и датчиков. Лампам Wi-Fi не нужен.</p>
+          <div class="cols">
+            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>Zigbee 3.0, Bluetooth mesh, Ethernet</span></li><li><span class="sg">+</span><span>До 100 дочерних устройств</span></li><li><span class="sg">+</span><span>Локальные сценарии при сбое сети (для своих устройств)</span></li></ul></div>
+            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Наличие и цену в Бразилии не проверили</span></li><li><span class="sg">−</span><span>HomeKit в описании не упоминается</span></li><li><span class="sg">−</span><span>Сам Xiaomi пишет: часть сценариев локально может не работать</span></li></ul></div>
+          </div>
+          <div class="src">Источники: <a href="https://www.mi.com/global/product/xiaomi-smart-home-hub-2/" target="_blank" rel="noopener">mi.com</a>, <a href="https://www.mi.com/uk/support/faq/details/KA-599894/" target="_blank" rel="noopener">FAQ Xiaomi</a></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="ph cover"><img src="img/xiaomiswitch.jpg" alt="Беспроводная кнопка Xiaomi Mi Wireless Switch на прикроватной тумбе" loading="lazy" width="588" height="657" style="object-position:center top"></div>
+        <div class="cb">
+          <span class="tag">Вместо выключателей</span>
+          <h3>Mi Wireless Switch (XM387BRA)</h3>
+          <p class="role">Беспроводная Zigbee-кнопка: клеится рядом со старым выключателем или стоит на тумбе.</p>
+          <div class="cols">
+            <div class="p"><h4>Плюсы</h4><ul class="pl"><li><span class="sg">+</span><span>~R$ 136 (Pichau), продаётся в Бразилии</span></li><li><span class="sg">+</span><span>Без электрика</span></li><li><span class="sg">+</span><span>Можно повесить где удобно</span></li></ul></div>
+            <div class="m"><h4>Минусы</h4><ul class="mn"><li><span class="sg">−</span><span>Нужен Hub 2</span></li><li><span class="sg">−</span><span>Старая клавиша перестаёт управлять светом — это не «параллельно»</span></li></ul></div>
+          </div>
+          <div class="src">Источники: <a href="https://www.pichau.com.br/interruptor-sem-fio-xiaomi-mi-wireless-switch-branco-xm387bra" target="_blank" rel="noopener">Pichau</a>, <a href="https://kabum.com.br/produto/109747/interruptor-sem-fio-inteligente-xiaomi-mi-wireless-switch-branco-xm387bra" target="_blank" rel="noopener">KaBuM</a>, <a href="https://www.mi.com/global/product/mi-wireless-switch/" target="_blank" rel="noopener">mi.com</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="subh rv"><span class="n">≈</span>Сравнение с Hue на 15 лампах</div>
+    <div class="tblw rv">
+      <table class="tbl">
+        <thead><tr><th></th><th>Philips Hue (основной план)</th><th>Xiaomi</th></tr></thead>
+        <tbody>
+          <tr><td><b>15 ламп</b></td><td>15 × R$ 349 = <b>R$ 5.235</b><br><small>цена на старте продаж, данные старые</small></td><td>15 × R$ 120–201 = <b>R$ 1.800–3.015</b><br><small>цены магазинов без даты</small></td></tr>
+          <tr><td>Хаб</td><td>Hue Bridge — цену не нашли</td><td>Hub 2 — нужен только для кнопок, цену в BR не нашли</td></tr>
+          <tr><td>Выключатели</td><td>Работают параллельно (Wall Switch Module)</td><td>Не работают параллельно — кнопки рядом</td></tr>
+          <tr><td>Сеть 127 В</td><td>Есть версии 127 В</td><td>Нет: лампа 220–240 В</td></tr>
+          <tr><td>Приложение «Дом» и Siri</td><td>Да</td><td>Нет (Alexa, Google)</td></tr>
+          <tr><td>Без интернета</td><td>Расписание в мосте (по отзывам — работает)</td><td>Вероятно, нет — Wi-Fi лампы через облако</td></tr>
+          <tr><td>Электрик</td><td>Нужен для модулей</td><td>Не нужен</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="verdict">
+      <div class="vd y rv"><h4>Xiaomi подходит, если</h4><ul><li>в квартире сеть 220 В;</li><li>готовы отказаться от старых выключателей в пользу кнопок;</li><li>главное — бюджет и одно приложение с пылесосом.</li></ul></div>
+      <div class="vd n rv"><h4>Xiaomi не подходит, если</h4><ul><li>сеть 127 В;</li><li>обязательно, чтобы старые выключатели работали параллельно;</li><li>нужны приложение «Дом» и Siri.</li></ul></div>
     </div>
   </div>
 </section>
@@ -499,6 +603,9 @@ footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px soli
       <li><a href="https://community.home-assistant.io/t/aqara-h1-switch-looses-power/450290" target="_blank" rel="noopener">Форум HA — Aqara без нейтрали</a></li>
       <li><a href="https://community.home-assistant.io/t/shelly-gen4-zigbee-mode/888242" target="_blank" rel="noopener">Форум HA — Shelly Gen4 Zigbee</a></li>
       <li><a href="https://www.mi.com/global/product/xiaomi-smart-home-hub-2/" target="_blank" rel="noopener">mi.com — Xiaomi Smart Home Hub 2</a></li>
+      <li><a href="https://www.mi.com/br/product/mi-led-smart-bulb-essential-white-and-color/" target="_blank" rel="noopener">mi.com/br — Mi LED Smart Bulb Essential (220–240 В)</a></li>
+      <li><a href="https://www.pichau.com.br/interruptor-sem-fio-xiaomi-mi-wireless-switch-branco-xm387bra" target="_blank" rel="noopener">Pichau — Mi Wireless Switch</a></li>
+      <li><a href="https://www.mi.com/uk/support/faq/details/KA-599894/" target="_blank" rel="noopener">Xiaomi — FAQ Smart Home Hub 2</a></li>
       <li><a href="https://www.home-assistant.io/green/" target="_blank" rel="noopener">Home Assistant Green</a></li>
     </ul>
   </div>
